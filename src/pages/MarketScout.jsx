@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+const API_URL = import.meta.env.VITE_API_URL;
 import { Search, Calendar, ChevronRight, Loader2, Sparkles, AlertCircle, CheckCircle2, TrendingUp } from 'lucide-react';
 
 const steps = [
