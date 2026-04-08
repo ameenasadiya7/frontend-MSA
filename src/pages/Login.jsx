@@ -4,6 +4,9 @@ import { useAuth } from '../context/AuthContext';
 import { Mail, Lock, ArrowRight, Chrome, AlertCircle } from 'lucide-react';
 import './Login.css';
 
+// ✅ ADD THIS LINE
+const API_URL = import.meta.env.VITE_API_URL;
+
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -12,19 +15,23 @@ const Login = () => {
     const { login } = useAuth();
     const navigate = useNavigate();
 
+    // ✅ FIXED GOOGLE LOGIN
     const handleGoogleLogin = () => {
-    window.location.href = 'http://localhost:8000/api/auth/google';
-  };
+        window.location.href = `${API_URL}/api/auth/google`;
+    };
 
-  const handleSubmit = async (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         setIsLoading(true);
         try {
-            await login(email, password);
+            await login(email, password); // this should internally call backend
             navigate('/');
         } catch (err) {
-            setError(err.response?.data?.detail || 'Login failed. Please check your credentials.');
+            setError(
+                err.response?.data?.detail ||
+                'Login failed. Please check your credentials.'
+            );
         } finally {
             setIsLoading(false);
         }
@@ -48,7 +55,9 @@ const Login = () => {
 
                     <div className="login-content">
                         <h2 className="login-title">Welcome Back</h2>
-                        <p className="login-subtitle">Sign in to access MarketScout analytics</p>
+                        <p className="login-subtitle">
+                            Sign in to access MarketScout analytics
+                        </p>
 
                         {error && (
                             <div className="login-error animate-shake">
@@ -89,13 +98,24 @@ const Login = () => {
                             </div>
 
                             <div className="login-actions">
-                                <Link to="/forgot-password" title="Under development" onClick={(e) => e.preventDefault()} className="forgot-password">
+                                <Link
+                                    to="/forgot-password"
+                                    title="Under development"
+                                    onClick={(e) => e.preventDefault()}
+                                    className="forgot-password"
+                                >
                                     Forgot password?
                                 </Link>
                             </div>
 
-                            <button type="submit" className="login-submit" disabled={isLoading}>
-                                <span>{isLoading ? 'Signing in...' : 'Sign In'}</span>
+                            <button
+                                type="submit"
+                                className="login-submit"
+                                disabled={isLoading}
+                            >
+                                <span>
+                                    {isLoading ? 'Signing in...' : 'Sign In'}
+                                </span>
                                 {!isLoading && <ArrowRight size={18} />}
                             </button>
                         </form>
@@ -104,13 +124,18 @@ const Login = () => {
                             <span>OR</span>
                         </div>
 
-                        <button type="button" className="google-login" onClick={handleGoogleLogin}>
+                        <button
+                            type="button"
+                            className="google-login"
+                            onClick={handleGoogleLogin}
+                        >
                             <Chrome size={20} />
                             <span>Continue with Google</span>
                         </button>
 
                         <p className="login-footer">
-                            New to MarketScout? <Link to="/register">Create Account</Link>
+                            New to MarketScout?{' '}
+                            <Link to="/register">Create Account</Link>
                         </p>
                     </div>
                 </div>
